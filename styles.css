@@ -1,0 +1,137 @@
+/* Custom Styles for Anniversary SPA */
+
+:root {
+    --rose-gold: #B76E79;
+    --bone: #FAF9F6;
+    --cafe: #8E735B;
+}
+
+body {
+    scroll-behavior: smooth;
+}
+
+/* Parallax Effect */
+.parallax-bg {
+    transform: scale(1.1);
+    transition: transform 0.5s ease-out;
+}
+
+/* Polaroids */
+.polaroid {
+    background: white;
+    padding: 12px 12px 40px 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    max-width: 250px;
+}
+
+.polaroid:hover {
+    transform: scale(1.1) rotate(0deg) !important;
+    z-index: 100 !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    background: #eee;
+}
+
+/* Timeline specific */
+.timeline-item {
+    position: relative;
+    padding-left: 3rem;
+    border-left: 1px solid var(--rose-gold);
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 0;
+    width: 9px;
+    height: 9px;
+    background: var(--rose-gold);
+    border-radius: 50%;
+}
+
+/* SVG Dividers */
+.section-divider {
+    position: absolute;
+    width: 100%;
+    height: 80px;
+    left: 0;
+    z-index: 5;
+}
+
+.divider-top {
+    top: -40px;
+}
+
+.divider-bottom {
+    bottom: -40px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    animation: fadeIn 1s forwards;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .polaroid {
+        position: relative !important;
+        margin: 20px auto;
+        transform: rotate(-2deg) !important;
+        max-width: 90%;
+        left: auto !important;
+        top: auto !important;
+    }
+
+    #photo-spread {
+        display: flex;
+        flex-direction: column;
+        min-height: auto !important;
+    }
+}
+
+/* Modal Scroll Fix */
+#letter-content {
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#letter-text {
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Custom Scrollbar */
+#letter-text::-webkit-scrollbar {
+    width: 4px;
+}
+
+#letter-text::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#letter-text::-webkit-scrollbar-thumb {
+    background: var(--rose-gold);
+    border-radius: 10px;
+}
