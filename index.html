@@ -104,33 +104,38 @@
 
         <!-- Hidden Letter Modal -->
         <div id="letter-modal"
-            class="fixed inset-0 z-[100] hidden flex items-center justify-center px-4 bg-black/40 backdrop-blur-sm">
+            class="fixed inset-0 z-[100] hidden flex items-center justify-center px-4 bg-black/60 backdrop-blur-sm">
             <div id="letter-content"
-                class="relative bg-[#FAF9F6] max-w-lg w-full p-8 md:p-12 rounded-sm shadow-2xl transform scale-90 transition-all duration-500 border-[12px] border-white">
-                <!-- Floral Elements (Emojis as placeholders, look like flowers) -->
-                <div class="absolute -top-6 -left-6 text-4xl">🌸</div>
-                <div class="absolute -top-6 -right-6 text-4xl">🌺</div>
-                <div class="absolute -bottom-6 -left-6 text-4xl">🌻</div>
-                <div class="absolute -bottom-6 -right-6 text-4xl">🌹</div>
+                class="relative bg-[#FAF9F6] max-w-lg w-full p-8 md:p-10 rounded-sm shadow-2xl transform scale-90 transition-all duration-500 border-[10px] border-white flex flex-col max-h-[90vh]">
+                <!-- Floral Elements -->
+                <div class="absolute -top-6 -left-6 text-3xl md:text-4xl">🌸</div>
+                <div class="absolute -top-6 -right-6 text-3xl md:text-4xl">🌺</div>
+                <div class="absolute -bottom-6 -left-6 text-3xl md:text-4xl">🌻</div>
+                <div class="absolute -bottom-6 -right-6 text-3xl md:text-4xl">🌹</div>
 
-                <div class="font-['Playfair_Display'] text-[#8E735B]">
-                    <h3 class="text-3xl mb-6 italic text-center border-b border-[#B76E79]/20 pb-4">Para mi amor,</h3>
-                    <div id="letter-text"
-                        class="text-lg leading-relaxed space-y-4 whitespace-pre-line italic text-center">
-                        <!-- Content from config will be injected here -->
+                <div class="font-['Playfair_Display'] text-[#8E735B] flex flex-col overflow-hidden h-full">
+                    <h3 class="text-2xl md:text-3xl mb-4 italic text-center border-b border-[#B76E79]/20 pb-4 shrink-0">
+                        Para mi amor,</h3>
+
+                    <div class="overflow-y-auto pr-2 custom-scroll flex-grow">
+                        <div id="letter-text"
+                            class="text-base md:text-lg leading-relaxed whitespace-pre-line italic text-center py-4">
+                            <!-- Content from config -->
+                        </div>
                     </div>
+
                     <div
-                        class="mt-8 text-right font-bold tracking-widest uppercase text-sm border-t border-[#B76E79]/20 pt-4">
+                        class="mt-4 text-right font-bold tracking-widest uppercase text-[10px] md:text-xs border-t border-[#B76E79]/20 pt-4 shrink-0">
                         Con todo mi amor ❤️
                     </div>
                 </div>
 
                 <button id="close-letter"
-                    class="absolute -top-12 right-0 text-white hover:scale-110 transition-transform flex items-center gap-2 uppercase text-xs tracking-widest">
-                    Cerrar <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    class="absolute -top-12 right-0 text-white hover:scale-110 transition-transform flex items-center gap-2 uppercase text-[10px] tracking-widest bg-black/20 px-3 py-1 rounded-full">
+                    Cerrar <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>

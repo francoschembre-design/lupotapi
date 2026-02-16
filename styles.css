@@ -112,26 +112,38 @@ body {
 
 /* Modal Scroll Fix */
 #letter-content {
-    max-height: 85vh;
+    max-height: 90vh;
     display: flex;
     flex-direction: column;
 }
 
-#letter-text {
+.custom-scroll {
     overflow-y: auto;
-    padding-right: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--rose-gold) transparent;
 }
 
-/* Custom Scrollbar */
-#letter-text::-webkit-scrollbar {
-    width: 4px;
+/* Custom Scrollbar for Chrome/Safari */
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
 }
 
-#letter-text::-webkit-scrollbar-track {
+.custom-scroll::-webkit-scrollbar-track {
     background: transparent;
 }
 
-#letter-text::-webkit-scrollbar-thumb {
+.custom-scroll::-webkit-scrollbar-thumb {
     background: var(--rose-gold);
     border-radius: 10px;
+}
+
+/* Ensure emojis don't overlap text on tiny screens */
+@media (max-height: 600px) {
+    #letter-content {
+        padding: 1.5rem !important;
+    }
+
+    #letter-content>div[class*="absolute"] {
+        display: none;
+    }
 }
